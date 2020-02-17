@@ -62,6 +62,30 @@ The runPipe function may also call methods within the class, the utilities funct
 
 ## basePipe::outputData
 
-(TODO)
+The outputData function is used to track a pipeline's output during runtime. This function is only called when debug mode is enabled, in which case the data is written to the output folder and labeled with the name of the pipeline.
 
+Depending on the transformation or algorithm a pipeline is performing, one or several data sets may need to be output for transparency into the pipeline function. If data is stored within the pipePacket, it can be accessed from the outputData function. However, transient data used in the pipeline needs to be stored into a class-object to persist for output in the 
+outputData function.
+
+An example of the outputData function for the distMatrixPipe is shown below:
+
+```
+// outputData -> used for tracking each stage of the pipeline's data output without runtime
+void distMatrixPipe::outputData(pipePacket inData){
+    std::ofstream file;
+    file.open("output/" + pipeType + "_output.csv");
+    
+    for(auto a : inData.complex->distMatrix){
+        for(auto d : a){
+            file << d << ",";
+        }
+        file << "\n";
+    }
+    
+    file.close();
+    return;
+}
+```
+
+Each pipeline segment should, at minimum, output the working data set for consistency between pipeline segments. The outputData function is not included in the timing of the pipe, so only output and statistical information should be evaluated during these points. 
 
