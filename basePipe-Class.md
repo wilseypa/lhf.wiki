@@ -36,8 +36,29 @@ else return false;
 Returning false indicates the configuration was unsuccessful and will not allow the pipe function to be executed.
 
 ## basePipe::runPipe
+The runPipe function executes the designed algorithm against the input data from the pipePacket object. This function carries out all required steps and returns the data stored into the pipePacket object for further processing.
 
-(TODO)
+In the basePipe class, the runPipeWrapper function actually makes the call to runPipe. The runPipeWrapper function handles timing and memory evaluation, along with several other setup and cleanup steps that are consistent over all pipes.
+
+The simplest example of the runPipe function comes from the neighGraphPipe:
+
+```
+// runPipe -> Run the configured functions of this pipeline segment
+pipePacket neighGraphPipe::runPipe(pipePacket inData){	
+	
+	//Iterate through each vector, inserting into simplex storage
+	for(unsigned i = 0; i < inData.originalData.size(); i++){
+		if(!inData.originalData[i].empty()){
+			//insert data into the complex (SimplexArrayList, SimplexTree)
+			inData.complex->insert(inData.originalData[i]);	
+		}
+	}
+
+	return inData;
+}
+```
+
+The runPipe function may also call methods within the class, the utilities functions, or from other libraries linked to LHF on compilation. The pipeline structure gives a quick way to build and run an algorithm in the LHF architecture.
 
 ## basePipe::outputData
 
