@@ -5,7 +5,7 @@ Pipelines, preprocessors, and several other libraries within LHF use pipePackets
 Only a single instance of the pipePacket is used in the current version of LHF. Multithreaded and distributed versions in the future may use the pipePacket to structurally pass data between communicating processes.
 
 ***
-# Stored Objects
+# pipePacket Stored Objects
 
 The pipePacket class defines several objects to be used for storage during LHF pipeline execution.
 
