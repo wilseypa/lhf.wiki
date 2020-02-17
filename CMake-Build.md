@@ -14,6 +14,7 @@ Each individual library has a CMakeLists.txt file that defines how to build the 
  |  Pipes   | [LHF/Pipes/CMakeLists.txt](https://github.com/wilseypa/lhf/blob/master/Pipes/CMakeLists.txt) | 
  |  Preprocessing | [LHF/Preprocessing/CMakeLists.txt](https://github.com/wilseypa/lhf/blob/master/Preprocessing/CMakeLists.txt) | 
  |  Utils   | [LHF/Utils/CMakeLists.txt](https://github.com/wilseypa/lhf/blob/master/Utils/CMakeLists.txt) | 
+ |  cmake_tests | [LHF/cmake_tests/CMakeLists.txt](https://github.com/wilseypa/lhf/blob/master/cmake_tests/CMakeLists.txt) | 
 
 ### REQUIREMENTS 
 
