@@ -28,39 +28,79 @@ virtual bool streamEvaluator(std::vector<double>, std::vector<std::vector<double
 virtual std::vector<std::pair<double, std::vector<unsigned>>> getd0Pairs();
 ```
 
-## preprocessor::configPreprocessor
-A created pipeline that inherits the preprocessor class must have a configPreprocessor function to grab relevant configurations from the std::map object passed. This may include the dimensions, clusters to generate, iterations, whether to use special arguments, or other controlling parameters needed for the preprocessor.
+## simplexBase::getSize
 
-To find an argument that is not required, use:
-```
-auto pipe = configMap.find("debug");
-if(pipe != configMap.end())
-    debug = std::atoi(configMap["debug"].c_str());
-```
+TODO...
 
-To find a required argument, use:
-```
-pipe = configMap.find("clusters");
-if(pipe != configMap.end())
-    maxEpsilon = std::atof(configMap["clusters"].c_str());
-else return false;
-```
 
-Returning false indicates the configuration was unsuccessful and will not allow the preprocessor function to be executed.
+## simplexBase::insertIterative
 
-## preprocessor::runPreprocessor 
-The runPreprocessor function executes the designed algorithm against the input data from the pipePacket object. This function carries out all required steps and returns the data stored into the pipePacket object for further processing.
+TODO...
 
-In the preprocessor class, the runPreprocessorWrapper function actually makes the call to runPreprocessor. The runPreprocessorWrapper function handles timing and memory evaluation, along with several other setup and cleanup steps that are consistent over all pipes.
 
-The runPreprocessor function may also call methods within the class, the utilities functions, or from other libraries linked to LHF on compilation. The preprocessor structure gives a quick way to build and run a preprocessor in the LHF architecture.
+## simplexBase::deleteIterative
 
-## basePipe::outputData
+TODO...
 
-The outputData function is used to track a preprocessor's output during runtime. This function is only called when debug mode is enabled, in which case the data is written to the output folder and labeled with the name of the preprocessor.
 
-Depending on the transformation or algorithm a pipeline is performing, one or several data sets may need to be output for transparency into the preprocessor function. If data is stored within the pipePacket, it can be accessed from the outputData function. However, transient data used in the preprocessor needs to be stored into a class-object to persist for output in the 
-outputData function.
+## simplexBase::insert
 
-Each preprocessor should, at minimum, output the working data set for consistency between pipelined segments. The outputData function is not included in the timing of the preprocessor, so only output and statistical information should be evaluated during these points. 
+TODO...
+
+
+## simplexBase::find
+
+TODO...
+
+
+## simplexBase::simplexCount
+
+TODO...
+
+
+## simplexBase::getSize
+
+TODO...
+
+
+## simplexBase::vertexCount
+
+TODO...
+
+
+## simplexBase::getDimEdges
+
+TODO...
+
+
+## simplexBase::getAllEdges
+
+TODO...
+
+
+## simplexBase::getIndexEdges
+
+TODO...
+
+
+## simplexBase::expandDimensions
+
+TODO...
+
+
+## simplexBase::reduceComplex
+
+TODO...
+
+
+## simplexBase::streamEvaluator
+
+TODO...
+
+
+## simplexBase::getd0Pairs
+
+TODO...
+
+
 
