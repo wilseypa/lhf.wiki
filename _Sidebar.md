@@ -7,3 +7,4 @@
 * [preprocessor](https://github.com/wilseypa/lhf/wiki/preprocessor-Class)
 * [basePipe](https://github.com/wilseypa/lhf/wiki/basePipe-Class)
 * [pipePacket](https://github.com/wilseypa/lhf/wiki/pipePacket-Class)
+* [simplexBase](https://github.com/wilseypa/lhf/wiki/simplexBase-Class)
