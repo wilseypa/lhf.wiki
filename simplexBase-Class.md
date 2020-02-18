@@ -5,9 +5,9 @@ The simplexBase Class serves as both the storage for the simplicial complex of L
 Currently 3 types of simplicial complexes exist within LHF: SimplexArrayList, SimplexTree, and IndSimplexTree. SimplexArrayList stores the simplicial complex lists of d-dimensional simplices for PH computation. SimplexTree and IndSimplexTree both store the complex in a tree-like data structure relating simplices of different dimensions for faster PH computation. IndSimplexTree also adds an indexed list of pointers to leading terms in the simplicial complex for even faster retrieval of related simplices.
 
 ***
-# pipePacket Stored Objects
+# simplexBase Stored Objects
 
-The pipePacket class defines several objects to be used for storage during LHF pipeline execution.
+The simplexBase class defines several objects to be used for simplicial complex storage during LHF pipeline execution.
 
 
  | Object | Description
