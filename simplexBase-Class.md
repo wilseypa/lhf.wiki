@@ -4,6 +4,26 @@ The simplexBase Class serves as both the storage for the simplicial complex of L
 
 Currently 3 types of simplicial complexes exist within LHF: SimplexArrayList, SimplexTree, and IndSimplexTree. SimplexArrayList stores the simplicial complex lists of d-dimensional simplices for PH computation. SimplexTree and IndSimplexTree both store the complex in a tree-like data structure relating simplices of different dimensions for faster PH computation. IndSimplexTree also adds an indexed list of pointers to leading terms in the simplicial complex for even faster retrieval of related simplices.
 
+***
+# pipePacket Stored Objects
+
+The pipePacket class defines several objects to be used for storage during LHF pipeline execution.
+
+
+ | Object | Description
+ | ------------- | ------------- | 
+ |  `std::vector<unsigned> dimCounts;` | Simplex counts by dimension | 
+ |  `std::string simplexType;` | String representation of the simplex type being used | 
+ |  `double maxEpsilon;` | Maximum epsilon to evaluate PH to | 
+ |  `int maxDimension;` | Maximum dimension to evaluate PH to | 
+ |  `std::vector<std::vector<double>> distMatrix;` | Stores the upper triangular n^2 distance matrix | 
+ |  `std::vector<std::vector<std::pair<std::vector<unsigned>, double>>> weightedGraph;` | Stores the multi-dimensional weighted edge graph | 
+ |  `int runningVectorCount;` | Stores the running vector count (for iterative insertion) | 
+ |  `int removedSimplices;` | Stores the removed simplex count (for iterative insertion) | 
+ |  `std::string stats;` | String of statistics for file output | 
+
+
+These objects persist between pipeline segments and can be used to pass simplicial complex data when designing a preprocessor- or basePipe-inherited class. 
 
 ***
 # Virtual Functions
