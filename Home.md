@@ -1,6 +1,7 @@
 Welcome to the LHF wiki!
 
 Project Build Status: 
+
 ![C/C++ CI](https://github.com/wilseypa/lhf/workflows/C/C++%20CI/badge.svg?branch=master)
 
 ***
