@@ -6,4 +6,4 @@
 ### Developer Info
 * [preprocessor](https://github.com/wilseypa/lhf/wiki/preprocessor-Class)
 * [basePipe](https://github.com/wilseypa/lhf/wiki/basePipe-Class)
-* [pipePacket](https://github.com/wilseypa/lhf/wiki/preprocessor-Class)
+* [pipePacket](https://github.com/wilseypa/lhf/wiki/pipePacket-Class)
