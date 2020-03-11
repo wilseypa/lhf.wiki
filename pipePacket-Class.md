@@ -5,6 +5,20 @@ Pipelines, preprocessors, and several other libraries within LHF use pipePackets
 Only a single instance of the pipePacket is used in the current version of LHF. Multithreaded and distributed versions in the future may use the pipePacket to structurally pass data between communicating processes.
 
 ***
+# bettiBoundaryTableEntry struct
+
+The bettiBoundaryTableEntry struct is defined in the pipePacket.hpp header file. A vector of multiple entries is stored within the pipePacket object.
+
+```
+struct bettiBoundaryTableEntry{
+	unsigned bettiDim;
+	double birth;
+	double death;
+	std::set<unsigned> boundaryPoints;
+}; 
+```
+
+***
 # pipePacket Stored Objects
 
 The pipePacket class defines several objects to be used for storage during LHF pipeline execution.
@@ -20,6 +34,7 @@ The pipePacket class defines several objects to be used for storage during LHF p
  |  `std::vector<std::vector<unsigned>> boundaries;` | Stores identified boundaries from PH | 
  |  `std::set<double, std::greater<double>> weights;` | Stores a list of the NN graph weights | 
  |  `std::string bettiOutput;` | String of betti numbers for file output | 
+ |  `std::vector<bettiBoundaryTableEntry> bettiTable;` | Table for storage of betti and boundary info |
 
 
 These objects persist between pipeline segments and can be used to pass data when designing a preprocessor- or basePipe-inherited class. 
