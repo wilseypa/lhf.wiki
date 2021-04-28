@@ -12,4 +12,5 @@ LHF needs to run in MPI mode to enable MPI to distribute the partitions and merg
 Example:
 
 `10.0.0.1 slots=8 max-slots=8`
+
 `10.0.0.2 slots=4 max-slots=4`
